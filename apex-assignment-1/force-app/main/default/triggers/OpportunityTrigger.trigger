@@ -6,7 +6,7 @@ trigger OpportunityTrigger on Opportunity (after insert, after update, before de
             handler.afterInsert(Trigger.new);
         }
         when AFTER_UPDATE {
-            handler.afterUpdate(Trigger.new, Trigger.old);
+            handler.afterUpdate(Trigger.new, Trigger.oldMap);
         }
         when BEFORE_DELETE {
             handler.beforeDelete(Trigger.old);
