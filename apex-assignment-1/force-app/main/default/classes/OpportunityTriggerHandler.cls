@@ -63,7 +63,7 @@ public with sharing class OpportunityTriggerHandler {
         }
     }
 
-    public void beforeDelete(List<Opportunity> oldOpps) {
+    public void afterDelete(List<Opportunity> oldOpps) {
 
     }
 }

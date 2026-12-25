@@ -1,4 +1,4 @@
-trigger OpportunityLineItemTrigger on OpportunityLineItem (after insert, after update, before delete) {
+trigger OpportunityLineItemTrigger on OpportunityLineItem (after insert, after update, after delete) {
     OpportunityLineItemTriggerHandler handler = new OpportunityLineItemTriggerHandler();
 
     switch on Trigger.operationType {
@@ -8,8 +8,8 @@ trigger OpportunityLineItemTrigger on OpportunityLineItem (after insert, after u
         when AFTER_UPDATE {
             handler.afterUpdate(Trigger.new, Trigger.oldMap);
         }
-        when BEFORE_DELETE {
-            handler.beforeDelete(Trigger.old);
+        when AFTER_DELETE {
+            handler.afterDelete(Trigger.oldMap);
         }
     } 
 }

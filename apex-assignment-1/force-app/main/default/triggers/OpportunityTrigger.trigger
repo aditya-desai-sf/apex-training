@@ -1,4 +1,4 @@
-trigger OpportunityTrigger on Opportunity (after insert, after update, before delete) {
+trigger OpportunityTrigger on Opportunity (after insert, after update, after delete) {
     OpportunityTriggerHandler handler = new OpportunityTriggerHandler();
 
     switch on Trigger.operationType {
@@ -8,8 +8,8 @@ trigger OpportunityTrigger on Opportunity (after insert, after update, before de
         when AFTER_UPDATE {
             handler.afterUpdate(Trigger.new, Trigger.oldMap);
         }
-        when BEFORE_DELETE {
-            handler.beforeDelete(Trigger.old);
+        when AFTER_DELETE {
+            handler.afterDelete(Trigger.old);
         }
     } 
 }
