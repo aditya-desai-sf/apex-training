@@ -1,8 +1,4 @@
 public with sharing class OpportunityTriggerHandler {
-    public OpportunityTriggerHandler() {
-
-    }
-
     public void afterInsert(List<Opportunity> newOpps) {
         if (newOpps == null || newOpps.isEmpty()) {
             return;
@@ -63,7 +59,31 @@ public with sharing class OpportunityTriggerHandler {
         }
     }
 
-    public void afterDelete(List<Opportunity> oldOpps) {
+    public void beforeDelete(Map<Id, Opportunity> oldOppMap) {
+        if (oldOppMap == null || oldOppMap.isEmpty()) {
+            return;
+        }
 
+        Map<Id, Sales_Order__c> soMap = new Map<Id, Sales_Order__c>([
+            SELECT Id
+            FROM Sales_Order__c
+            WHERE Opportunity__c IN :oldOppMap.keySet()
+        ]);
+
+        if (soMap.isEmpty()) {
+            return;
+        }
+
+        List<Sales_Order_Line__c> solRecordsToDelete = [
+            SELECT Id
+            FROM Sales_Order_Line__c
+            WHERE Sales_Order__c IN :soMap.keySet()
+        ];
+
+        if (!solRecordsToDelete.isEmpty()) {
+            delete solRecordsToDelete;
+        }
+
+        delete soMap.values();
     }
 }

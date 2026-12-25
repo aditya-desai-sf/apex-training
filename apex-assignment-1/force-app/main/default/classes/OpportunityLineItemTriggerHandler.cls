@@ -1,8 +1,4 @@
 public with sharing class OpportunityLineItemTriggerHandler {
-    public OpportunityLineItemTriggerHandler() {
-
-    }
-
     public void afterInsert(List<OpportunityLineItem> newOppLineItems) {
         if (newOppLineItems == null || newOppLineItems.isEmpty()) {
             return;
@@ -49,14 +45,9 @@ public with sharing class OpportunityLineItemTriggerHandler {
         }
 
         if (!recordsToInsert.isEmpty()) {
-            try {
-                insert recordsToInsert;
-            } catch (DmlException e) {
-                System.debug(e.getMessage());
-            }
+            insert recordsToInsert;
         }
     }
-
 
     public void afterUpdate(List<OpportunityLineItem> newOppLineItems, Map<Id, OpportunityLineItem> oldOppLineItemsMap) {
         if(newOppLineItems == null || newOppLineItems.isEmpty() || oldOppLineItemsMap == null || oldOppLineItemsMap.isEmpty()) {
@@ -93,11 +84,7 @@ public with sharing class OpportunityLineItemTriggerHandler {
         }
 
         if(!recordsToUpdate.isEmpty()) {
-            try {
-                update recordsToUpdate;
-            } catch (DmlException e) {
-                System.debug(e.getMessage());
-            }
+            update recordsToUpdate;
         }
     }
 
@@ -113,11 +100,7 @@ public with sharing class OpportunityLineItemTriggerHandler {
         ];
 
         if(!recordsToDelete.isEmpty()) {
-            try {
-                delete recordsToDelete;
-            } catch(DmlException e) {
-                System.debug(e.getMessage());
-            }
+            delete recordsToDelete;
         }
     }
 }
