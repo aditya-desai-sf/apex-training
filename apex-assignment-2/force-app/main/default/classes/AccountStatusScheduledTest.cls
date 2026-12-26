@@ -3,7 +3,6 @@ private class AccountStatusScheduledTest {
 
     @IsTest
     static void testScheduleExecution() {
-        // Use a valid cron expression (e.g., every day at midnight)
         String cronExp = '0 0 0 * * ?';
         String jobName = 'Test Account Status Job';
 
@@ -11,7 +10,6 @@ private class AccountStatusScheduledTest {
         String jobId = System.schedule(jobName, cronExp, new AccountStatusSchedulable());
         System.Test.stopTest();
 
-        // Verify the scheduled job exists and has the expected cron expression
         CronTrigger ct = [
             SELECT Id, CronExpression, TimesTriggered, State
             FROM CronTrigger
@@ -20,7 +18,6 @@ private class AccountStatusScheduledTest {
         
         Assert.areEqual(cronExp, ct.CronExpression, 'Cron expression should match.');
         
-        // Verify that the batch job was enqueued/executed by the scheduler
         List<AsyncApexJob> batchJobs = [
             SELECT Id, Status, ApexClass.Name
             FROM AsyncApexJob

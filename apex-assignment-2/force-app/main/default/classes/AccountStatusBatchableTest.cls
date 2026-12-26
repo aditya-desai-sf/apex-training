@@ -32,7 +32,6 @@ private class AccountStatusBatchableTest {
         };
         insert accounts;
 
-        // Task older than 90 days -> Account should become Inactive
         Task oldTask = new Task(
             WhatId = accounts[2].Id,
             Subject = 'Old Call',
@@ -40,7 +39,6 @@ private class AccountStatusBatchableTest {
             ActivityDate = Date.today().addDays(-100)
         );
 
-        // Task within last 90 days -> Account should stay Active
         Task recentTask = new Task(
             WhatId = accounts[3].Id,
             Subject = 'Recent Call',
