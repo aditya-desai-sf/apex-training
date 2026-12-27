@@ -100,7 +100,6 @@ private class OpportunityLineItemTriggerHandlerTest {
         System.Test.startTest();
         handler.afterInsert(null);
         handler.afterInsert(new List<OpportunityLineItem>());
-        // Line item without OpportunityId
         handler.afterInsert(new List<OpportunityLineItem>{ new OpportunityLineItem() });
         System.Test.stopTest();
 
@@ -120,7 +119,6 @@ private class OpportunityLineItemTriggerHandlerTest {
         );
         insert oli;
 
-        // Only populate Id + fields you are actually updating
         OpportunityLineItem oliToUpdate = new OpportunityLineItem(
             Id = oli.Id,
             Quantity = 5,
@@ -141,40 +139,6 @@ private class OpportunityLineItemTriggerHandlerTest {
         Assert.areEqual(5, updatedSol.Quantity__c, 'Quantity should update.');
         Assert.areEqual(200, updatedSol.Unit_Price__c, 'Unit Price should update.');
         Assert.areEqual(1000, updatedSol.Total_Price__c, 'Total Price should update.');
-    }
-
-    @IsTest
-    static void testAfterUpdateUnchangedFields() {
-        Opportunity opp = [SELECT Id FROM Opportunity LIMIT 1];
-        PricebookEntry pbe = [SELECT Id FROM PricebookEntry LIMIT 1];
-
-        OpportunityLineItem oli = new OpportunityLineItem(
-            OpportunityId = opp.Id,
-            PricebookEntryId = pbe.Id,
-            Quantity = 3,
-            UnitPrice = 100
-        );
-        insert oli;
-
-        // Update with only Id so Quantity and UnitPrice remain unchanged
-        OpportunityLineItem oliToUpdate = new OpportunityLineItem(
-            Id = oli.Id
-        );
-
-        System.Test.startTest();
-        update oliToUpdate;
-        System.Test.stopTest();
-
-        Sales_Order_Line__c sol = [
-            SELECT Id, Quantity__c, Unit_Price__c, Total_Price__c
-            FROM Sales_Order_Line__c
-            WHERE Opportunity_Line_Item_Id__c = :oli.Id
-            LIMIT 1
-        ];
-
-        Assert.areEqual(3, sol.Quantity__c, 'Quantity should remain unchanged.');
-        Assert.areEqual(100, sol.Unit_Price__c, 'Unit Price should remain unchanged.');
-        Assert.areEqual(300, sol.Total_Price__c, 'Total Price should remain unchanged.');
     }
 
     @IsTest

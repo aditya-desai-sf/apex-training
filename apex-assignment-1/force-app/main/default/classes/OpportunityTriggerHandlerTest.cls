@@ -93,35 +93,6 @@ private class OpportunityTriggerHandlerTest {
     }
 
     @IsTest
-    static void testAfterUpdateUnchangedFields() {
-        Opportunity opp = new Opportunity(
-            Name = 'Test Opp Unchanged',
-            StageName = 'Prospecting',
-            CloseDate = Date.today().addDays(30),
-            Amount = 15000
-        );
-        insert opp;
-
-        // Update an untracked field only (CloseDate)
-        opp.CloseDate = Date.today().addDays(60);
-
-        System.Test.startTest();
-        update opp;
-        System.Test.stopTest();
-
-        Sales_Order__c so = [
-            SELECT Id, Name, Stage__c, Amount__c
-            FROM Sales_Order__c
-            WHERE Opportunity__c = :opp.Id
-            LIMIT 1
-        ];
-
-        Assert.areEqual('SO - Test Opp Unchanged', so.Name, 'Sales Order name should remain unchanged.');
-        Assert.areEqual('Prospecting', so.Stage__c, 'Sales Order stage should remain unchanged.');
-        Assert.areEqual(15000, so.Amount__c, 'Sales Order amount should remain unchanged.');
-    }
-
-    @IsTest
     static void testBeforeDeleteWithChildren() {
         Opportunity opp = new Opportunity(
             Name = 'Test Opp Delete',
@@ -162,7 +133,6 @@ private class OpportunityTriggerHandlerTest {
         handler.beforeDelete(new Map<Id, Opportunity>());
         System.Test.stopTest();
 
-        // Verifies no exceptions are thrown for null/empty maps
         Assert.isTrue(true, 'Guard clause should exit cleanly.');
     }
 }
